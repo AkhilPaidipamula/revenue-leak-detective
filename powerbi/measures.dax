@@ -1,0 +1,80 @@
+-- order_summary
+Booked value · ₹m = DIVIDE(SUM('order_summary'[booked]),1000000)
+
+-- order_summary
+Delivered value · ₹m = DIVIDE(SUM('order_summary'[delivered]),1000000)
+
+-- order_summary
+Unrealized value · ₹m = DIVIDE(SUM('order_summary'[exposure]),1000000)
+
+-- order_summary
+Delivered share = DIVIDE(SUM('order_summary'[delivered]),SUM('order_summary'[booked]))
+
+-- line_trend
+Merchandise · ₹m = DIVIDE(SUM('line_trend'[merchandise]),1000000)
+
+-- line_trend
+Product profit · ₹m = DIVIDE(SUM('line_trend'[profit]),1000000)
+
+-- line_trend
+Product margin = DIVIDE(SUM('line_trend'[profit]),SUM('line_trend'[merchandise]))
+
+-- line_trend
+Below-cost shortfall · ₹m = DIVIDE(SUM('line_trend'[shortfall]),1000000)
+
+-- segments
+Registered customers = SUM('segments'[customers])
+
+-- segments
+Delivered buyers = SUM('segments'[buyers])
+
+-- segments
+Repeat rate = DIVIDE(SUM('segments'[repeat_buyers]),SUM('segments'[buyers]))
+
+-- segments
+Buyer spend · ₹m = DIVIDE(SUM('segments'[spend]),1000000)
+
+-- product_region
+Regional profit · ₹m = DIVIDE(SUM('product_region'[profit]),1000000)
+
+-- product_region
+Regional margin = DIVIDE(SUM('product_region'[profit]),SUM('product_region'[merchandise]))
+
+-- product_region
+Below-cost lines = SUM('product_region'[negative_lines])
+
+-- product_region
+Delivered lines = SUM('product_region'[lines])
+
+-- campaign_detail
+Attributed orders = SUM('campaign_detail'[conversions])
+
+-- campaign_detail
+Media spend · ₹m = DIVIDE(SUM('campaign_detail'[campaign_cost]),1000000)
+
+-- campaign_detail
+Click conversion = DIVIDE(SUM('campaign_detail'[conversions]),SUM('campaign_detail'[clicks]))
+
+-- campaign_detail
+Delivered ROAS = DIVIDE(SUM('campaign_detail'[delivered]),SUM('campaign_detail'[campaign_cost]))
+
+-- return_detail
+Return requests = SUM('return_detail'[requests])
+
+-- return_detail
+Register amount · ₹m = DIVIDE(SUM('return_detail'[amount]),1000000)
+
+-- return_detail
+Amount per request · ₹ = DIVIDE(SUM('return_detail'[amount]),SUM('return_detail'[requests]))
+
+-- experience
+Dated deliveries = SUM('experience'[shipments])
+
+-- experience
+Reviewed orders = SUM('experience'[rated])
+
+-- experience
+Mean stars = DIVIDE(SUM('experience'[rating_sum]),SUM('experience'[rated]))
+
+-- experience
+Review coverage = DIVIDE(SUM('experience'[rated]),SUM('experience'[shipments]))

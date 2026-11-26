@@ -1,0 +1,13 @@
+EVALUATE
+ROW(
+    "Booked INR millions", [Booked value · ₹m],
+    "Delivered INR millions", [Delivered value · ₹m],
+    "Exposure INR millions", [Unrealized value · ₹m],
+    "Profit INR millions", [Product profit · ₹m],
+    "Margin", [Product margin],
+    "Repeat rate", [Repeat rate],
+    "Delivered ROAS", [Delivered ROAS],
+    "Return requests", [Return requests],
+    "Dated shipments", [Dated deliveries],
+    "Rated orders", [Reviewed orders]
+)
